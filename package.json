@@ -7,7 +7,8 @@
     "build": "vite build",
     "preview": "vite preview --host",
     "test:render": "node scripts/render-test.mjs",
-    "test:dom": "node scripts/dom-smoke.mjs"
+    "test:dom": "node scripts/dom-smoke.mjs",
+    "prebuild": "node -e \"require('fs').existsSync('src/js/app.js')||(console.error('ERROR: the src/ folder is missing from this repository. Upload the whole src and public folders to GitHub.'),process.exit(1))\""
   },
   "license": "MIT",
   "devDependencies": {
